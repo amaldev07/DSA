@@ -3,8 +3,10 @@
  * @param {number} k
  * @return {number}
  */
-/* Input: nums = [3,2,1,5,6,4], k = 2
-Output: 5 */
+/* 
+Input: nums = [3,2,1,5,6,4], k = 2
+Output: 5 
+*/
 var findKthLargest = function (nums, k) {
     let heap = new MinHeap();
     for (let num of nums) {
