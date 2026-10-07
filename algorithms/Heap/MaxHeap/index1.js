@@ -10,10 +10,10 @@ class MaxHeap {
 
     }
     size() {
-
+        return this.heap.length;
     }
     root() {
-
+        return this.heap[0];
     }
 
     heapifyUp() {
