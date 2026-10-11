@@ -14,7 +14,7 @@ Output: "2"
 var kthLargestNumber = function (nums, k) {
     let minHeap = new MinHeap();
     for (let num of nums) {
-        minHeap.insert(+num);
+        minHeap.insert(BigInt(num));
         if (minHeap.size() > k) {
             minHeap.extractRoot();
         }
