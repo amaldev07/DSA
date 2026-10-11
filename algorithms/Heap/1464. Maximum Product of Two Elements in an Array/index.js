@@ -10,5 +10,5 @@ var maxProduct = function(nums) {
             minHeap.extractRoot();
         }
     }
-    return (minHeap.extractRoot()-1) * (minHeap.extractRoot()-);
+    return (minHeap.extractRoot()-1) * (minHeap.extractRoot()-1);
 };
