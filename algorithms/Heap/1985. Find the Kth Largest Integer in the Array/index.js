@@ -12,5 +12,12 @@ Output: "2"
 ["1","2","12","21"].
  */
 var kthLargestNumber = function (nums, k) {
-
+    let minHeap = new MinHeap();
+    for (let num of nums) {
+        minHeap.insert(+num);
+        if (minHeap.size() > k) {
+            minHeap.extractRoot();
+        }
+    }
+    return minHeap.root() + '';
 };
