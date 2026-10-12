@@ -24,16 +24,17 @@ The subsequence has the largest sum of 3 + 4 = 7.
 Another possible subsequence is [4, 3].
 */
 var maxSubsequence = function (nums, k) {
-    let minHeap = new MinHeap();
-    for (let num of nums) {
-        minHeap.insert(num);
+    let minHeap = new MinHeap((a, b) => a[0] - b[0]);
+    for (let i = 0; i < nums.length; i++) {
+        minHeap.insert([nums[i], i]);
         if (minHeap.size() > k) {
             minHeap.extractRoot();
         }
     }
-    let sum = 0;
+    let result = [];
     while (minHeap.size() > 0) {
-        sum = sum + minHeap.extractRoot();
+        result.push(minHeap.extractRoot());
     }
-    return sum;
+    result.sort((a, b) => a[1] - b[1]);
+    return result.map(pair => pair[0]);
 };
