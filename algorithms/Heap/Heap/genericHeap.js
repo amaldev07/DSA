@@ -1,4 +1,4 @@
-class MinHeap {
+class Heap {
     constructor(compare = (a, b) => a - b) {
         this.compare = compare;
         this.heap = [];
