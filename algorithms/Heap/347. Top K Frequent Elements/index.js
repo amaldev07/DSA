@@ -19,7 +19,7 @@ Output: [1,2]
 var topKFrequent = function (nums, k) {
     let numsMap = new Map();
     for (let i = 0; i < nums.length; i++) {
-        numsMap.set(nums[i],(numsMap.get(nums[i]) || 0) + 1);
+        numsMap.set(nums[i], (numsMap.get(nums[i]) || 0) + 1);
     }
 
     let minheap = new Heap((a, b) => a[1] - b[1])
