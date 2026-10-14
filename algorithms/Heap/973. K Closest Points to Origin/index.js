@@ -6,15 +6,15 @@
 var kClosest = function (points, k) {
     let maxHeap = new Heap((a, b) => b[1] - a[1]);
     for (let point of points) {
-        let distance = Math.sqrt(point[0]) + Math.sqrt(point[1]);
-        heap.insert([point, distance]);
-        if (heap.size() > k) {
-            heap.extractRoot();
+        let distance = (point[0] ** 2) + (point[1] ** 2);
+        maxHeap.insert([point, distance]);
+        if (maxHeap.size() > k) {
+            maxHeap.extractRoot();
         }
     }
     let result = [];
-    while (heap.size() > 0) {
-        result.push(heap.extractRoot());
+    while (maxHeap.size() > 0) {
+        result.push(maxHeap.extractRoot()[0]);
     }
     return result;
 };
