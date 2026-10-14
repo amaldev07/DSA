@@ -4,7 +4,9 @@
  * @return {string[]}
  */
 var topKFrequent = function (words, k) {
-    let minHeap = new Heap((a, b) => a[1] - b[1]);
+    let minHeap = new Heap((a, b) => {
+        a[1] - b[1]
+    });
     let map = new Map();
     for (let word of words) {
         map.set(word, (map.get(word) || 0) + 1)
@@ -17,8 +19,8 @@ var topKFrequent = function (words, k) {
     }
     let result = [];
     while (minHeap.size() > 0) {
-        result.push(minHeap.extractRoot());
+        result.push(minHeap.extractRoot()[0]);
     }
-    return minHeap.reverse();
+    return result.reverse();
 
 };
