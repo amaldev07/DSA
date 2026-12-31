@@ -9,11 +9,11 @@ var findKthLargest = function (nums, k) {
     let heap = new MinHeap();
     for (let num of nums) {
         heap.insert(num);
-        if(heap.size()>k){
-            heap.removeMin();
+        if (heap.size() > k) {
+            heap.extractRoot();
         }
     }
-    return heap.peek();
+    return heap.root();
 };
 
 class MinHeap {
@@ -24,13 +24,10 @@ class MinHeap {
         this.heap.push(val);
         this.heapifyUp();
     }
-
     extractRoot() {
-        if (this.size() === 0) return undefined;
-        if (this.size() === 1) return this.heap.pop();
-        let min = this.heap[0];
-        this.heap[0] = this.heap[this.size() - 1];
-        this.heap.pop();
+        if (this.size() <= 1) return this.heap.pop();
+        let min = this.root();
+        this.heap[0] = this.heap.pop();
         this.heapifyDown();
         return min;
     }
@@ -40,32 +37,30 @@ class MinHeap {
     size() {
         return this.heap.length;
     }
-    buildHeap(arr) { }
 
     heapifyUp() {
         let index = this.size() - 1;
         while (index > 0) {
-            let parentIndex = this.getParentIndex(index);
-            if (this.heap[parentIndex] <= this.heap[index]) {
+            let parent = this.getParentIndex(index);
+            if (this.heap[index] >= this.heap[parent]) {
                 break;
             }
-            [this.heap[parentIndex], this.heap[index]] = [this.heap[index], this.heap[parentIndex]];
-            index = parentIndex;
+            [this.heap[index], this.heap[parent]] = [this.heap[parent], this.heap[index]];
+            index = parent;
         }
     }
 
-    heapifyDown() {
-        let parent = 0;
+    heapifyDown(index = 0) {
+        let parent = index;
         while (true) {
             let smallest = parent;
-            let leftChildIndex = this.getLeftChildIndex(parent);
-            let rightChildIndex = this.getRightChildIndex(parent);
-
-            if (leftChildIndex < this.size() && this.heap[smallest] > this.heap[leftChildIndex]) {
-                smallest = leftChildIndex;
+            let leftChild = this.getLeftChildIndex(parent);
+            let rightChild = this.getrightChildIndex(parent);
+            if (leftChild < this.size() && this.heap[leftChild] < this.heap[smallest]) {
+                smallest = leftChild;
             }
-            if (rightChildIndex < this.size() && this.heap[smallest] > this.heap[rightChildIndex]) {
-                smallest = rightChildIndex;
+            if (rightChild < this.size() && this.heap[rightChild] < this.heap[smallest]) {
+                smallest = rightChild;
             }
             if (smallest === parent) {
                 break;
@@ -73,18 +68,15 @@ class MinHeap {
             [this.heap[smallest], this.heap[parent]] = [this.heap[parent], this.heap[smallest]];
             parent = smallest;
         }
-
     }
 
     getParentIndex(index) {
         return Math.floor((index - 1) / 2);
     }
-
     getLeftChildIndex(index) {
-        return index * 2 + 1;
+        return (index * 2) + 1;
     }
-
-    getRightChildIndex(index) {
-        return index * 2 + 2;
+    getrightChildIndex(index) {
+        return (index * 2) + 2;
     }
 }
