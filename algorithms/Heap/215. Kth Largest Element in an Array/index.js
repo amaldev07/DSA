@@ -3,83 +3,88 @@
  * @param {number} k
  * @return {number}
  */
+/* Input: nums = [3,2,1,5,6,4], k = 2
+Output: 5 */
 var findKthLargest = function (nums, k) {
-    let minHeap = new MinHeap();
-    for (let i = 0; i < nums.length; i++) {
-        minHeap.insert(nums[i]);
-        if (minHeap.getLength() > k) {
-            minHeap.extractMin();
+    let heap = new MinHeap();
+    for (let num of nums) {
+        heap.insert(num);
+        if(heap.size()>k){
+            heap.removeMin();
         }
     }
-    return minHeap.extractMin();
+    return heap.peek();
 };
-function MinHeap() {
-    let heap = [];
-    function getParentIndex(i) {
-        return Math.floor((i - 1) / 2);
+
+class MinHeap {
+    constructor() {
+        this.heap = [];
     }
-    function getLeftChildIndex(i) {
-        return ((i * 2) + 1);
-    }
-    function getRightChildIndex(i) {
-        return ((i * 2) + 2);
+    insert(val) {
+        this.heap.push(val);
+        this.heapifyUp();
     }
 
-    function swap(parentIndex, index) {
-        [heap[parentIndex], heap[index]] = [heap[index], heap[parentIndex]];
-    }
-
-    function insert(val) {
-        heap.push(val);
-        heapifyUp();
-    }
-
-    function extractMin() {
-        if (heap.length == 0) return null;
-        if (heap.length == 1) return heap.pop();
-        let min = heap[0];
-        heap[0] = heap.pop();
-        heapifyDown();
+    extractRoot() {
+        if (this.size() === 0) return undefined;
+        if (this.size() === 1) return this.heap.pop();
+        let min = this.heap[0];
+        this.heap[0] = this.heap[this.size() - 1];
+        this.heap.pop();
+        this.heapifyDown();
         return min;
     }
+    root() {
+        return this.heap[0];
+    }
+    size() {
+        return this.heap.length;
+    }
+    buildHeap(arr) { }
 
-    function heapifyUp() {
-        let index = heap.length - 1;
+    heapifyUp() {
+        let index = this.size() - 1;
         while (index > 0) {
-            let parentIndex = getParentIndex(index);
-            if (heap[parentIndex] > heap[index]) {
-                swap(parentIndex, index);
-                index = parentIndex;
-            }
-            else {
+            let parentIndex = this.getParentIndex(index);
+            if (this.heap[parentIndex] <= this.heap[index]) {
                 break;
             }
+            [this.heap[parentIndex], this.heap[index]] = [this.heap[index], this.heap[parentIndex]];
+            index = parentIndex;
         }
     }
 
-    function heapifyDown() {
-        let index = 0;
-        while (getLeftChildIndex(index) <= (heap.length - 1)) {
-            let leftIndex = getLeftChildIndex(index);
-            let rightIndex = getRightChildIndex(index);
-            let minValueIndex = leftIndex;
-            if (rightIndex <= heap.length - 1 && heap[rightIndex] < heap[leftIndex]) {
-                minValueIndex = rightIndex;
+    heapifyDown() {
+        let parent = 0;
+        while (true) {
+            let smallest = parent;
+            let leftChildIndex = this.getLeftChildIndex(parent);
+            let rightChildIndex = this.getRightChildIndex(parent);
+
+            if (leftChildIndex < this.size() && this.heap[smallest] > this.heap[leftChildIndex]) {
+                smallest = leftChildIndex;
             }
-            if (heap[index] > heap[minValueIndex]) {
-                swap(index, minValueIndex);
-                index = minValueIndex;
-            } else {
+            if (rightChildIndex < this.size() && this.heap[smallest] > this.heap[rightChildIndex]) {
+                smallest = rightChildIndex;
+            }
+            if (smallest === parent) {
                 break;
             }
+            [this.heap[smallest], this.heap[parent]] = [this.heap[parent], this.heap[smallest]];
+            parent = smallest;
         }
+
     }
 
-    function getLength() {
-        return heap.length;
+    getParentIndex(index) {
+        return Math.floor((index - 1) / 2);
     }
 
-    return { insert, extractMin, getLength };
+    getLeftChildIndex(index) {
+        return index * 2 + 1;
+    }
+
+    getRightChildIndex(index) {
+        return index * 2 + 2;
+    }
 }
-
-
